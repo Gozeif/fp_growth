@@ -172,3 +172,65 @@ print("\nConditional Pattern Bases:")
 fp_growth(transactions, [])
 
 
+print("\nFrequent Item Sets:")
+k = 1
+while True:
+    level = []
+    for itemset in frequent_itemsets:
+        if len(itemset) == k:
+            level.append(itemset)
+    if len(level) == 0:
+        break
+    print("L" + str(k) + ":")
+    for itemset in sorted(level):
+        print("  ", list(itemset), " = ", frequent_itemsets[itemset])
+    print()
+    k += 1
+
+
+print("Association Rules:")
+strong_rules = []
+
+for itemset in frequent_itemsets:
+    if len(itemset) < 2:
+        continue
+    for size in range(1, len(itemset)):
+        for A in combinations(itemset, size):
+            B = []
+            for item in itemset:
+                if item not in A:
+                    B.append(item)
+            B = tuple(B)
+
+            support = frequent_itemsets[itemset] / n
+            confidence = frequent_itemsets[itemset] / frequent_itemsets[A]
+            lift = confidence / (frequent_itemsets[B] / n)
+
+            print(list(A), "->", list(B),
+                  " support = ", round(support * 100), "%",
+                  " confidence = ", round(confidence * 100), "%",
+                  " lift = ", round(lift, 2))
+
+            if confidence * 100 >= min_confidence:
+                strong_rules.append([A, B, confidence, lift])
+
+print("\nStrong Rules (confidence >=", min_confidence, "%):")
+if len(strong_rules) == 0:
+    print("No strong rules")
+
+for rule in strong_rules:
+    A = rule[0]
+    B = rule[1]
+    confidence = rule[2]
+    lift = rule[3]
+
+    if lift > 1:
+        dependency = "positive dependency"
+    elif lift < 1:
+        dependency = "negative dependency"
+    else:
+        dependency = "independent"
+
+    print(list(A), "->", list(B),
+          " confidence = ", round(confidence * 100), "%",
+          " lift = ", round(lift, 2), " -> ", dependency)
