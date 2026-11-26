@@ -5,7 +5,7 @@ from itertools import combinations
 min_support = float(input("\nEnter min support (%): "))
 min_confidence = float(input("Enter min confidence (%): "))
 
-data = pd.read_excel("Horizontal_Format.xlsx")
+data = pd.read_excel("test_data.xlsx")
 data = data.dropna(subset=["items"]).reset_index(drop=True)
 
 transactions = []
