@@ -2,7 +2,15 @@
 
 A Python implementation of the **FP-Growth** algorithm. It reads transactions from an Excel file, builds the FP-tree, finds all frequent item sets, and generates association rules with support, confidence and lift.
 
-## Requirements
+## Setup
+
+### Clone the public repository (no authentication required) using:
+
+```bash
+git clone https://github.com/Gozeif/fp_growth.git
+```
+
+### Requirements
 
 - Python 3
 - pandas
@@ -14,7 +22,7 @@ pip install pandas openpyxl
 
 ## Input file
 
-The program reads `Horizontal_Format.xlsx` from the same folder as the script. The data must be in **horizontal format**: one row per transaction, with these two columns:
+The program reads `test_data.xlsx` from the same folder as the script. The data must be in **horizontal format**: one row per transaction, with these two columns, for example:
 
 | TiD | items        |
 |-----|--------------|
